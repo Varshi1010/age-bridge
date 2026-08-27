@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgeBridge - Intergenerational Support System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Global Header with Accessibility Control panel -->
+  <header>
+    <div class="logo">
+      <h1><span>🌉</span> AgeBridge</h1>
+    </div>
+    <div class="header-right">
+      <div class="accessibility-bar">
+        <div class="access-group">
+          <span class="access-label">Contrast Mode:</span>
+          <button class="accessibility-btn active" id="theme-toggle-std">Standard</button>
+          <button class="accessibility-btn" id="theme-toggle-dark">Dark</button>
+          <button class="accessibility-btn" id="theme-toggle-senior">Senior Friendly</button>
+        </div>
+        <div class="access-group">
+          <span class="access-label">Text Size:</span>
+          <div class="font-controls">
+            <button class="accessibility-btn" id="text-size-decrease">A-</button>
+            <span class="font-size-indicator" id="current-font-size">100%</span>
+            <button class="accessibility-btn" id="text-size-increase">A+</button>
+            <button class="accessibility-btn" id="text-size-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= AUTH PAGE ================= -->
+  <div id="login-page" class="app-page auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Welcome to AgeBridge</h2>
+        <p class="text-muted">Connecting seniors with verified young helpers</p>
+      </div>
+      
+      <form id="login-form" onsubmit="App.handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="e.g. ramanathan@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="text-danger" id="login-error" style="margin-bottom: 12px; font-size: 0.85rem;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 15px;">
+        <span class="text-muted">Don't have an account? </span>
+        <button class="btn-link" onclick="App.showPage('register-page')">Register Here</button>
+      </div>
+
+      <!-- Quick Tester Logins -->
+      <div class="quick-logins-box">
+        <h4>📋 Quick Tester Logins</h4>
+        <div class="quick-login-grid">
+          <button class="ql-btn" onclick="App.quickLogin('ramanathan@example.com', 'password123')">
+            👴 Senior: Ramanathan K (Needs medical checkup assistance)
+          </button>
+          <button class="ql-btn" onclick="App.quickLogin('saraswathi@example.com', 'password123')">
+            👵 Senior: Saraswathi Amma (Needs WhatsApp/Net Banking tutor)
+          </button>
+          <button class="ql-btn" onclick="App.quickLogin('karthik@example.com', 'password123')">
+            🧑 Helper: Karthik Raja (Specialized: Hospital, Tech, Errands)
+          </button>
+          <button class="ql-btn" onclick="App.quickLogin('varshini@agebridge.org', 'password123')">
+            🛡️ Administrator: Varshini (View SOS hazards & Safety Sentiment report)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= REGISTER PAGE ================= -->
+  <div id="register-page" class="app-page auth-container hidden">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p class="text-muted">Join the AgeBridge intergenerational platform</p>
+      </div>
+
+      <form id="register-form" onsubmit="App.handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Varshini V" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" placeholder="e.g. varshini@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="At least 6 characters" minlength="6" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reg-role">I want to join as:</label>
+            <select id="reg-role" onchange="App.toggleRegisterRole()" required>
+              <option value="" disabled selected>Select Role</option>
+              <option value="senior">Senior Citizen (Needs assistance)</option>
+              <option value="helper">Young Helper (Provide assistance)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Contact Phone</label>
+            <input type="tel" id="reg-phone" placeholder="10-digit number" pattern="[0-9]{10}" required />
+          </div>
+        </div>
+
+        <!-- Conditional Senior Only Fields -->
+        <div id="senior-only-fields" class="hidden">
+          <div class="form-group">
+            <label for="reg-relative-phone">Emergency Relative Phone (Family Monitor)</label>
+            <input type="tel" id="reg-relative-phone" placeholder="Family contact number" pattern="[0-9]{10}" />
+          </div>
+          <div class="form-group">
+            <label for="reg-address">Home Address</label>
+            <input type="text" id="reg-address" placeholder="Door No, Street Name, City" />
+          </div>
+        </div>
+
+        <!-- Conditional Helper Only Fields -->
+        <div id="helper-only-fields" class="hidden">
+          <div class="form-group">
+            <label>Select Your Specialty Categories</label>
+            <div class="specialty-checkboxes">
+              <label class="checkbox-label">
+                <input type="checkbox" id="spec-hospital" value="hospital" /> 🏥 Hospital Checkups Support
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="spec-digital" value="digital" /> 💻 Digital & Technology Training
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="spec-errands" value="errands" /> 🛒 Errands / Grocery / Companionship
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-helper-address">Base Address (For proximity matchmaking)</label>
+            <input type="text" id="reg-helper-address" placeholder="Current address location" />
+          </div>
+        </div>
+
+        <div class="text-danger" id="reg-error" style="margin-bottom: 12px; font-size: 0.85rem;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Complete Registration</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 15px;">
+        <span class="text-muted">Already have an account? </span>
+        <button class="btn-link" onclick="App.showPage('login-page')">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD PAGE ================= -->
+  <div id="dashboard-page" class="app-page dashboard-layout hidden">
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="sidebar-header">
+        <div class="user-profile-widget">
+          <h4 id="user-profile-name">User Name</h4>
+          <span id="user-profile-role">ROLE</span>
+        </div>
+        
+        <ul class="sidebar-nav" id="sidebar-navigation-items">
+          <!-- Populated dynamically based on user role -->
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-danger-outline btn-block btn-sm" onclick="App.logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main View Workspace -->
+    <main class="content-area" id="dashboard-main-content">
+      <!-- Loaded dynamically by app.js tab routing -->
+    </main>
+  </div>
+
+  <!-- ================= GLOBAL MODAL WRAPPER ================= -->
+  <div id="app-modal" class="modal-overlay hidden">
+    <div class="modal-content-wrapper animate-slide-in">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Header</h3>
+        <button class="modal-close-btn" onclick="App.closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Import JS Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
